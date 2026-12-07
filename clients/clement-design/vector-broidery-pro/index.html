@@ -49,7 +49,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
 footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
 @media (max-width:760px){.grid2,.cards{grid-template-columns:1fr}nav.toc ol{columns:1}section{padding:26px 22px}.cover h1{font-size:30px}}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-@media print{body{background:var(--bg)}.wrap{padding:0}section,header.cover,nav.toc{border-radius:14px}section{break-inside:auto}figure,table tr,.card,.note{break-inside:avoid}h2,h3{break-after:avoid}}
+@media print{body{background:var(--bg)}.wrap{padding:0}section,header.cover,nav.toc{border-radius:14px}section{break-inside:auto}figure,table tr,.card,.note{break-inside:avoid}h2,h3{break-after:avoid}#retours,.pb{break-before:page}}
 </style>
 </head>
 <body>
@@ -69,6 +69,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
     <li><a href="#besoin">Le besoin</a></li>
     <li><a href="#fonctions">Ce que fait l'application</a></li>
     <li><a href="#modes">Deux façons de l'utiliser</a></li>
+    <li><a href="#retours">Vos retours sur l'application</a></li>
     <li><a href="#ecrans">Les écrans</a></li>
     <li><a href="#technique">Comment elle est construite</a></li>
     <li><a href="#qualite">Qualité mesurée</a></li>
@@ -123,8 +124,15 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
   <p>Le nom de l'atelier, son logo et le nom de la personne qui reçoit les demandes sont fixés dans l'édition Clément Design. Sur chaque poste, on règle seulement le nom du commercial et l'emplacement des dossiers partagés.</p>
 </section>
 
+<section id="retours">
+  <h2><span class="n">4</span>Vos retours sur l'application</h2>
+  <p>Le bouton « Retours », en haut de la fenêtre, ouvre un panneau sur le côté. Vous y signalez un problème ou proposez une idée en quelques mots. L'application joint une capture de la fenêtre prise à l'ouverture du panneau. Vous pouvez l'annoter pour montrer l'endroit qui pose question, et ajouter d'autres images.</p>
+  <p>Le retour est chiffré sur votre ordinateur avant l'envoi, et seul Stéphan peut le lire. Sa réponse revient dans l'application avec son état (en cours ou fait) et la version qui apporte la correction. Une pastille sur le bouton signale une réponse non lue, et l'onglet « Mes retours » garde l'historique. Le bouton se masque dans les réglages.</p>
+  <figure><img src="img/retours_panneau.png" alt="Panneau Vos retours"><figcaption>Le panneau « Vos retours » : description, capture de la fenêtre à annoter, pièces jointes.</figcaption></figure>
+</section>
+
 <section id="ecrans">
-  <h2><span class="n">4</span>Les écrans</h2>
+  <h2><span class="n">5</span>Les écrans</h2>
   <p>Les maquettes ci-dessous ont été validées avant le développement. Le logo « Brasserie du Port » est un exemple. Les écrans du mode Expert reprennent l'interface complète.</p>
   <h3>Mode Commercial</h3>
   <div class="grid2">
@@ -148,12 +156,12 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
     <figure><img src="img/sakura_couleurs.png" alt="Sakura, couleurs"><figcaption>8 fils proposés, 2 à 3 tons par pétale.</figcaption></figure>
     <figure><img src="img/sakura_points.png" alt="Sakura, points"><figcaption>Les textes de moins de 4 mm sont signalés, à agrandir ou à retirer.</figcaption></figure>
   </div>
-  <h3>Réglages de l'atelier</h3>
+  <h3 class="pb">Réglages de l'atelier</h3>
   <figure><img src="img/mode_r-atelier.png" alt="Réglages, onglet Atelier"><figcaption>Logo, nom et destinataire fixés pour Clément Design ; nom du commercial et dossiers réglables sur chaque poste.</figcaption></figure>
 </section>
 
 <section id="technique">
-  <h2><span class="n">5</span>Comment elle est construite</h2>
+  <h2><span class="n">6</span>Comment elle est construite</h2>
   <table>
     <tr><th style="width:30%">Sujet</th><th>Choix</th></tr>
     <tr><td>Plateformes</td><td>Mac (Apple Silicon) et Windows, à partir du même code, écrit en Rust avec Tauri 2.</td></tr>
@@ -168,7 +176,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
 </section>
 
 <section id="qualite">
-  <h2><span class="n">6</span>Qualité mesurée</h2>
+  <h2><span class="n">7</span>Qualité mesurée</h2>
   <p>Rien n'est jugé à l'œil. Chaque version passe un banc d'essai qui compare les fichiers produits à ceux qu'un numériseur a réalisés dans Wilcom pour le même logo.</p>
   <h3>Les critères</h3>
   <table>
@@ -201,7 +209,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
 </section>
 
 <section id="avancement">
-  <h2><span class="n">7</span>Avancement et suite</h2>
+  <h2><span class="n">8</span>Avancement et suite</h2>
   <table>
     <tr><th style="width:52%">Étape</th><th>État</th></tr>
     <tr><td>Fichiers machine DST, PES, JEF, EXP vérifiés</td><td><span class="pill ok">fait</span></td></tr>
@@ -209,15 +217,16 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
     <tr><td>Moteur de points (satin, tatami, sous-couches, ordre, coupes)</td><td><span class="pill ok">fait</span></td></tr>
     <tr><td>Interface complète, essayage sur le catalogue, détection du matériel</td><td><span class="pill ok">fait</span></td></tr>
     <tr><td>Illustrations numériques à fond transparent</td><td><span class="pill ok">fait</span></td></tr>
-    <tr><td>Modes Commercial et Expert, file partagée, réglages de l'atelier</td><td><span class="pill blue">en cours</span></td></tr>
-    <tr><td>Isolation automatique du logo pour les commerciaux</td><td><span class="pill blue">en cours</span></td></tr>
+    <tr><td>Modes Commercial et Expert, file partagée, réglages de l'atelier</td><td><span class="pill ok">fait</span></td></tr>
+    <tr><td>Isolation automatique du logo pour les commerciaux</td><td><span class="pill ok">fait</span></td></tr>
+    <tr><td>Bouton « Retours » : vos remarques et mes réponses dans l'application</td><td><span class="pill ok">fait</span></td></tr>
     <tr><td>Version Windows testée, édition d'essai pour votre PC (diagnostic, CUDA)</td><td><span class="pill warn">à faire</span></td></tr>
     <tr><td>Nuancier de vos fils, mesures sur 5 à 10 de vos logos</td><td><span class="pill warn">en attente de vos éléments</span></td></tr>
     <tr><td>Échantillons brodés sur vos machines (3 dessins), puis livraison</td><td><span class="pill warn">à faire</span></td></tr>
   </table>
   <h3>Prochaines étapes, dans l'ordre</h3>
   <ol>
-    <li>Terminer les modes Commercial et Expert, puis vous envoyer une version d'essai.</li>
+    <li>Vous envoyer une version d'essai. Vos remarques passeront par le bouton « Retours ».</li>
     <li>Installer cette version sur votre PC Windows et récupérer le rapport de diagnostic.</li>
     <li>Charger votre nuancier et mesurer l'application sur vos propres logos.</li>
     <li>Broder trois dessins réels avec les fichiers de l'application et corriger ce qui doit l'être.</li>
@@ -226,7 +235,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
 </section>
 
 <section id="attentes">
-  <h2><span class="n">8</span>Ce dont j'ai besoin de votre part</h2>
+  <h2><span class="n">9</span>Ce dont j'ai besoin de votre part</h2>
   <h3>Vos fils à broder</h3>
   <ul>
     <li>La marque et la gamme de vos fils (par exemple Madeira Classic 40, Isacord 40). Si vous en utilisez plusieurs, toutes.</li>
