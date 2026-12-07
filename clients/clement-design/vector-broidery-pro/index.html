@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vector Broidery Pro · Dossier de développement · Clément Design</title>
+<style>
+:root{--bg:#ece3d0;--paper:#f7f1e3;--ctl:#e1d6bd;--text:#2b2619;--muted:#6f6552;--line:#d6c9ac;--accent:#0369a1;--brand:#c44577;
+  --ok-bg:#d6ead8;--ok:#1f6b33;--warn-bg:#f6e2bf;--warn:#7a4b06;--bad-bg:#f4d3cf;--bad:#8a2a1f;--blue-bg:#d5e6f3;--blue:#0b4f7d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1020px;margin:0 auto;padding:40px 28px 80px}
+header.cover{background:var(--paper);border-radius:24px;padding:44px 44px 36px;margin-bottom:28px}
+.logo{font-weight:800;font-size:30px;letter-spacing:.01em}.logo b{color:var(--brand)}
+.cover h1{font-size:40px;line-height:1.15;margin:18px 0 10px;letter-spacing:-.01em}
+.cover p.lead{font-size:18px;color:var(--muted);max-width:720px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--text);font-weight:600}
+nav.toc{background:var(--paper);border-radius:18px;padding:20px 26px;margin-bottom:28px}
+nav.toc h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+nav.toc ol{columns:2;column-gap:34px;padding-left:20px}
+nav.toc a{color:var(--accent);text-decoration:none}nav.toc a:hover{text-decoration:underline}
+section{background:var(--paper);border-radius:22px;padding:34px 40px;margin-bottom:22px;break-inside:auto}
+section h2{font-size:26px;line-height:1.25;margin-bottom:14px;letter-spacing:-.005em}
+section h2 .n{color:var(--brand);margin-right:10px}
+section h3{font-size:18px;margin:24px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 22px}li{margin:4px 0}
+figure{margin:18px 0}
+figure img{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2 figure{margin:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}.warn{background:var(--warn-bg);color:var(--warn)}.bad{background:var(--bad-bg);color:var(--bad)}.blue{background:var(--blue-bg);color:var(--blue)}
+.note{background:var(--ctl);border-radius:14px;padding:14px 18px;margin:16px 0;font-size:15px}
+.flow{width:100%;height:auto;margin:10px 0 4px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.card{background:var(--bg);border-radius:16px;padding:16px 18px}
+.card h4{font-size:16px;margin-bottom:4px}
+.card p{margin:4px 0;font-size:15px}
+.dl{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:8px 16px;border-radius:10px}
+@media print{.dl{display:none}}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
+@media (max-width:760px){.grid2,.cards{grid-template-columns:1fr}nav.toc ol{columns:1}section{padding:26px 22px}.cover h1{font-size:30px}}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{body{background:var(--bg)}.wrap{padding:0}section,header.cover,nav.toc{border-radius:14px}section{break-inside:auto}figure,table tr,.card,.note{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover">
+  <div class="logo"><b>v</b>ECTOR BROIDERY <b>PRO</b></div>
+  <h1>Dossier de développement</h1>
+  <p class="lead">De la photo ou du logo envoyé par le client au fichier prêt à broder, sur Mac et sur PC, sans que les visuels quittent l'atelier.</p>
+  <div class="meta"><span>Client : <b>Clément Design</b></span><span>Version : <b>2.1</b></span><span>Mis à jour le <b>7 décembre 2026</b></span><span>Rédigé par <b>Stéphan</b></span></div>
+  <p style="margin-top:16px"><a class="dl" href="Vector_Broidery_Pro_dossier_developpement.pdf" download>Télécharger le dossier en PDF</a></p>
+</header>
+
+<nav class="toc">
+  <h2>Sommaire</h2>
+  <ol>
+    <li><a href="#besoin">Le besoin</a></li>
+    <li><a href="#fonctions">Ce que fait l'application</a></li>
+    <li><a href="#modes">Deux façons de l'utiliser</a></li>
+    <li><a href="#ecrans">Les écrans</a></li>
+    <li><a href="#technique">Comment elle est construite</a></li>
+    <li><a href="#qualite">Qualité mesurée</a></li>
+    <li><a href="#avancement">Avancement et suite</a></li>
+    <li><a href="#attentes">Ce dont j'ai besoin de votre part</a></li>
+  </ol>
+</nav>
+
+<section id="besoin">
+  <h2><span class="n">1</span>Le besoin</h2>
+  <p>Clément Design reçoit chaque jour des logos de ses clients : des photos de vêtements déjà brodés, des images trouvées sur un site, des PDF, parfois un fichier Illustrator. Aujourd'hui, chacun de ces visuels est redessiné à la main dans Wilcom EmbroideryStudio avant de partir sur les machines. Ce travail de numérisation prend du temps et repose sur une seule personne.</p>
+  <p>Vector Broidery Pro fait ce travail. Elle isole le logo, le redessine en vectoriel, calcule les points de broderie et écrit les fichiers machine. La numériseuse contrôle et ajuste au lieu de tout refaire. Les commerciaux, eux, peuvent préparer les demandes dès la réception du mail.</p>
+  <h3>Décisions prises au départ (6 décembre 2026)</h3>
+  <ul>
+    <li>L'application produit des points prêts à broder, pas seulement un dessin vectoriel.</li>
+    <li>Fichiers machine : DST, PES, JEF et EXP. Le format EMB reste enregistré par l'atelier depuis EmbroideryStudio.</li>
+    <li>Tout se calcule sur l'ordinateur. L'intelligence artificielle en ligne n'existe qu'en option, pour réparer une zone très abîmée, et elle est désactivée par défaut.</li>
+    <li>L'application tourne sur Mac et sur Windows.</li>
+  </ul>
+</section>
+
+<section id="fonctions">
+  <h2><span class="n">2</span>Ce que fait l'application</h2>
+  <p>Le travail suit cinq étapes, toujours dans le même ordre.</p>
+  <svg class="flow" viewBox="0 0 940 150" role="img" aria-label="Préparer, Couleurs et tracé, Points de broderie, Essayage, Export">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6f6552"/></marker></defs>
+    <g font-family="-apple-system,Segoe UI,sans-serif" text-anchor="middle">
+      <g><rect x="0" y="20" width="160" height="78" rx="16" fill="#e1d6bd"/><text x="80" y="54" font-size="17" font-weight="700" fill="#2b2619">1. Préparer</text><text x="80" y="78" font-size="13" fill="#6f6552">redresser, isoler</text></g>
+      <g><rect x="195" y="20" width="160" height="78" rx="16" fill="#e1d6bd"/><text x="275" y="54" font-size="17" font-weight="700" fill="#2b2619">2. Couleurs</text><text x="275" y="78" font-size="13" fill="#6f6552">fils, tracé vectoriel</text></g>
+      <g><rect x="390" y="20" width="160" height="78" rx="16" fill="#e1d6bd"/><text x="470" y="54" font-size="17" font-weight="700" fill="#2b2619">3. Points</text><text x="470" y="78" font-size="13" fill="#6f6552">satin, tatami, ordre</text></g>
+      <g><rect x="585" y="20" width="160" height="78" rx="16" fill="#e1d6bd"/><text x="665" y="54" font-size="17" font-weight="700" fill="#2b2619">4. Essayage</text><text x="665" y="78" font-size="13" fill="#6f6552">sur le vêtement</text></g>
+      <g><rect x="780" y="20" width="160" height="78" rx="16" fill="#d5e6f3"/><text x="860" y="54" font-size="17" font-weight="700" fill="#0b4f7d">5. Export</text><text x="860" y="78" font-size="13" fill="#0b4f7d">DST, PES, JEF, EXP</text></g>
+      <g stroke="#6f6552" stroke-width="2" marker-end="url(#ar)"><path d="M162 59h29"/><path d="M357 59h29"/><path d="M552 59h29"/><path d="M747 59h29"/></g>
+      <text x="470" y="134" font-size="13" fill="#6f6552">Chaque étape montre ce qu'elle a fait et les points à vérifier, avec des mesures en millimètres.</text>
+    </g>
+  </svg>
+  <div class="cards">
+    <div class="card"><h4>1. Préparer</h4><p>Une photo prise de biais est redressée, les ombres et les plis atténués. Un clic sur le logo suffit à l'isoler. Une illustration à fond transparent est reconnue : la transparence sert directement de masque.</p></div>
+    <div class="card"><h4>2. Couleurs et tracé</h4><p>Le logo est redessiné en vectoriel. Chaque couleur reçoit le fil le plus proche du nuancier de l'atelier. Le tracé est comparé à l'original et l'écart s'affiche en millimètres.</p></div>
+    <div class="card"><h4>3. Points de broderie</h4><p>Les formes deviennent du satin, du tatami ou du point droit selon leur largeur, avec sous-couches, compensation de tirage, ordre de couture et coupes. Les textes trop petits pour être brodés lisiblement sont signalés.</p></div>
+    <div class="card"><h4>4. Essayage et 5. Export</h4><p>Le logo est posé à l'échelle réelle sur les modèles du catalogue Clément Design, dans toutes les couleurs de tissu, avec un bon à tirer. Puis les fichiers machine sont écrits et relus pour vérification.</p></div>
+  </div>
+</section>
+
+<section id="modes">
+  <h2><span class="n">3</span>Deux façons de l'utiliser</h2>
+  <p>L'application sert à deux publics. Un bouton dans le haut de la fenêtre passe de l'un à l'autre.</p>
+  <div class="cards">
+    <div class="card"><h4>Mode Commercial</h4><p>Pour les personnes qui reçoivent les demandes des clients et ne font pas de graphisme. Elles glissent les pièces jointes du mail dans l'application, ou retrouvent les fichiers arrivés dans le dossier partagé. Elles vérifient que le logo est entier, choisissent le vêtement, sa couleur et l'emplacement, remplissent la fiche de commande, puis envoient le tout à Zohra. Aucun réglage technique n'apparaît.</p></div>
+    <div class="card"><h4>Mode Expert</h4><p>Pour Zohra. Les demandes préparées arrivent dans une file partagée, avec leur état : nouvelle, en cours, faite. Chaque demande s'ouvre directement à l'étape des points, avec le visuel déjà isolé et vectorisé, les fils, la taille et l'emplacement. Zohra contrôle, ajuste et exporte.</p></div>
+  </div>
+  <p>Le nom de l'atelier, son logo et le nom de la personne qui reçoit les demandes sont fixés dans l'édition Clément Design. Sur chaque poste, on règle seulement le nom du commercial et l'emplacement des dossiers partagés.</p>
+</section>
+
+<section id="ecrans">
+  <h2><span class="n">4</span>Les écrans</h2>
+  <p>Les maquettes ci-dessous ont été validées avant le développement. Le logo « Brasserie du Port » est un exemple. Les écrans du mode Expert reprennent l'interface complète.</p>
+  <h3>Mode Commercial</h3>
+  <div class="grid2">
+    <figure><img src="img/mode_c-inbox.png" alt="Réception des demandes"><figcaption>Réception : pièces jointes glissées dans l'application et fichiers du dossier partagé.</figcaption></figure>
+    <figure><img src="img/mode_c-visuel.png" alt="Vérification du visuel"><figcaption>Le visuel : le logo est trouvé seul, le commercial vérifie en clair.</figcaption></figure>
+    <figure><img src="img/mode_c-vetement.png" alt="Choix du vêtement"><figcaption>Le vêtement : modèle, couleur du tissu et emplacement.</figcaption></figure>
+    <figure><img src="img/mode_c-envoi.png" alt="Envoi à Zohra"><figcaption>L'envoi : fiche de commande et bon à tirer.</figcaption></figure>
+  </div>
+  <h3>Mode Expert</h3>
+  <div class="grid2">
+    <figure><img src="img/mode_e-file.png" alt="Demandes reçues"><figcaption>Demandes reçues, avec leur état et la note du commercial.</figcaption></figure>
+    <figure><img src="img/expert_preparer.png" alt="Préparer"><figcaption>Préparer : redressement, lumière, isolation au clic.</figcaption></figure>
+    <figure><img src="img/expert_couleurs.png" alt="Couleurs et tracé"><figcaption>Couleurs et tracé : fils proposés et écart mesuré.</figcaption></figure>
+    <figure><img src="img/expert_points.png" alt="Points de broderie"><figcaption>Points de broderie : type de point, sous-couche, ordre de couture.</figcaption></figure>
+    <figure><img src="img/expert_essayage.png" alt="Essayage"><figcaption>Essayage sur les modèles du catalogue, à l'échelle réelle.</figcaption></figure>
+    <figure><img src="img/expert_export.png" alt="Export"><figcaption>Export : fichiers machine, fiche technique et contrôles.</figcaption></figure>
+  </div>
+  <h3>Illustrations numériques</h3>
+  <p>Exemple réel transmis par votre direction : une branche de cerisier en fleurs avec des textes en japonais et en latin, sur fond transparent.</p>
+  <div class="grid2">
+    <figure><img src="img/sakura_couleurs.png" alt="Sakura, couleurs"><figcaption>8 fils proposés, 2 à 3 tons par pétale.</figcaption></figure>
+    <figure><img src="img/sakura_points.png" alt="Sakura, points"><figcaption>Les textes de moins de 4 mm sont signalés, à agrandir ou à retirer.</figcaption></figure>
+  </div>
+  <h3>Réglages de l'atelier</h3>
+  <figure><img src="img/mode_r-atelier.png" alt="Réglages, onglet Atelier"><figcaption>Logo, nom et destinataire fixés pour Clément Design ; nom du commercial et dossiers réglables sur chaque poste.</figcaption></figure>
+</section>
+
+<section id="technique">
+  <h2><span class="n">5</span>Comment elle est construite</h2>
+  <table>
+    <tr><th style="width:30%">Sujet</th><th>Choix</th></tr>
+    <tr><td>Plateformes</td><td>Mac (Apple Silicon) et Windows, à partir du même code, écrit en Rust avec Tauri 2.</td></tr>
+    <tr><td>Matériel</td><td>Au lancement, l'application détecte l'ordinateur et mesure la solution la plus rapide : Neural Engine sur Mac, carte graphique NVIDIA RTX par CUDA ou DirectML sur PC, processeur sinon. Un diagnostic exportable indique ce qui a été choisi.</td></tr>
+    <tr><td>Isolation du logo</td><td>Modèle de segmentation SAM 2.1, téléchargé une seule fois (148 Mo) et exécuté sur l'ordinateur. Si le modèle est absent, une segmentation locale prend le relais.</td></tr>
+    <tr><td>Vectorisation</td><td>Contours lissés à 0,15 mm, droites et cercles redressés, petits îlots retirés. Le tracé est comparé à l'original et l'écart est affiché.</td></tr>
+    <tr><td>Points</td><td>Moteur écrit pour ce projet : satin, tatami orienté et point droit selon la largeur des formes, sous-couches, compensation de tirage selon le tissu, ordre de couture par couleur, liaisons cachées sous les zones brodées ensuite, coupes au-delà de 3 mm de tissu nu.</td></tr>
+    <tr><td>Fichiers machine</td><td>DST, PES, JEF et EXP. Chaque fichier écrit est relu par un outil indépendant (pyembroidery) pour vérifier qu'il s'ouvre et qu'il a la bonne taille.</td></tr>
+    <tr><td>Confidentialité</td><td>Les visuels des clients restent sur l'ordinateur et sur le dossier partagé de l'atelier. Rien n'est envoyé en ligne, sauf si l'option de réparation par IA est activée volontairement.</td></tr>
+    <tr><td>Confort</td><td>Interface en français, anglais, espagnol et italien. Thème clair ou sombre, police très lisible, taille du texte et de l'interface réglables. Mises à jour automatiques prévues pour la livraison.</td></tr>
+  </table>
+</section>
+
+<section id="qualite">
+  <h2><span class="n">6</span>Qualité mesurée</h2>
+  <p>Rien n'est jugé à l'œil. Chaque version passe un banc d'essai qui compare les fichiers produits à ceux qu'un numériseur a réalisés dans Wilcom pour le même logo.</p>
+  <h3>Les critères</h3>
+  <table>
+    <tr><th>Domaine</th><th>Seuil</th></tr>
+    <tr><td>Fidélité du tracé</td><td>Écart moyen ≤ 0,10 mm, maximal ≤ 0,30 mm</td></tr>
+    <tr><td>Couleur des fils</td><td>Écart de couleur ΔE ≤ 3 entre le logo et le fil choisi</td></tr>
+    <tr><td>Fichiers machine</td><td>Relus à 100 %, dimensions à ± 0,5 mm de la largeur demandée</td></tr>
+    <tr><td>Points</td><td>Nombre de points à ± 25 % de Wilcom, sauts et coupes ≤ 2 fois Wilcom, aucun point de moins de 0,3 mm, satin ≤ 7 mm</td></tr>
+    <tr><td>Temps</td><td>≤ 2 minutes de travail pour un logo courant, ≤ 3 clics pour l'isoler, calcul ≤ 30 s sur Mac et ≤ 60 s sur PC</td></tr>
+    <tr><td>Validation finale</td><td>Trois dessins réels brodés par Clément Design sur ses machines</td></tr>
+  </table>
+  <h3>Résultats au 7 décembre 2026</h3>
+  <table>
+    <tr><th>Essai</th><th>Points (Wilcom)</th><th>Sauts</th><th>Coupes</th><th>Points &lt; 0,3 mm</th><th>Verdict</th></tr>
+    <tr><td>Logo texte et couronne, 2 couleurs, 77 mm</td><td>4 547 (3 788, +20 %)</td><td>7</td><td>3</td><td>0</td><td><span class="pill ok">passe</span></td></tr>
+    <tr><td>Logo carré à liseré, 2 couleurs, 81 mm</td><td>3 040 (3 483, −13 %)</td><td>11</td><td>4</td><td>0</td><td><span class="pill ok">passe</span></td></tr>
+  </table>
+  <p>Sur ces deux logos, l'écart du tracé est de 0,02 mm en moyenne et le calcul complet prend environ une seconde. Le liseré du logo carré reçoit une bordure satin de 1,8 mm, comme dans le fichier Wilcom.</p>
+  <table>
+    <tr><th>Illustration « sakura », dos de veste 250 mm</th><th>Mesure</th><th>Verdict</th></tr>
+    <tr><td>Source reconnue, masque sans clic</td><td>oui, aucun redressement</td><td><span class="pill ok">passe</span></td></tr>
+    <tr><td>Fils et tons</td><td>8 fils, 48 pétales sur 48 en 2 à 3 tons</td><td><span class="pill ok">passe</span></td></tr>
+    <tr><td>Contours des grandes formes</td><td>0,05 mm moyen, 0,25 mm maximum</td><td><span class="pill ok">passe</span></td></tr>
+    <tr><td>Textes de moins de 4 mm signalés</td><td>6 sur 6</td><td><span class="pill ok">passe</span></td></tr>
+    <tr><td>Coupes évitables</td><td>0 sur 206</td><td><span class="pill ok">passe</span></td></tr>
+    <tr><td>Densité</td><td>rangées à 0,40 mm, points de 3,5 mm</td><td><span class="pill ok">passe</span></td></tr>
+    <tr><td>Calcul complet</td><td>7,8 s</td><td><span class="pill ok">passe</span></td></tr>
+  </table>
+  <div class="note"><b>Ce qui ne passe pas encore.</b> L'écart de couleur des fils dépasse le seuil (ΔE de 16 à 29) parce que le nuancier chargé est incomplet ; il faut le nuancier numérique de vos fils. Les mesures portent pour l'instant sur des logos d'essai : il manque vos cas réels et l'essai brodé sur vos machines.</div>
+</section>
+
+<section id="avancement">
+  <h2><span class="n">7</span>Avancement et suite</h2>
+  <table>
+    <tr><th style="width:52%">Étape</th><th>État</th></tr>
+    <tr><td>Fichiers machine DST, PES, JEF, EXP vérifiés</td><td><span class="pill ok">fait</span></td></tr>
+    <tr><td>Préparation des photos, isolation, vectorisation</td><td><span class="pill ok">fait</span></td></tr>
+    <tr><td>Moteur de points (satin, tatami, sous-couches, ordre, coupes)</td><td><span class="pill ok">fait</span></td></tr>
+    <tr><td>Interface complète, essayage sur le catalogue, détection du matériel</td><td><span class="pill ok">fait</span></td></tr>
+    <tr><td>Illustrations numériques à fond transparent</td><td><span class="pill ok">fait</span></td></tr>
+    <tr><td>Modes Commercial et Expert, file partagée, réglages de l'atelier</td><td><span class="pill blue">en cours</span></td></tr>
+    <tr><td>Isolation automatique du logo pour les commerciaux</td><td><span class="pill blue">en cours</span></td></tr>
+    <tr><td>Version Windows testée, édition d'essai pour votre PC (diagnostic, CUDA)</td><td><span class="pill warn">à faire</span></td></tr>
+    <tr><td>Nuancier de vos fils, mesures sur 5 à 10 de vos logos</td><td><span class="pill warn">en attente de vos éléments</span></td></tr>
+    <tr><td>Échantillons brodés sur vos machines (3 dessins), puis livraison</td><td><span class="pill warn">à faire</span></td></tr>
+  </table>
+  <h3>Prochaines étapes, dans l'ordre</h3>
+  <ol>
+    <li>Terminer les modes Commercial et Expert, puis vous envoyer une version d'essai.</li>
+    <li>Installer cette version sur votre PC Windows et récupérer le rapport de diagnostic.</li>
+    <li>Charger votre nuancier et mesurer l'application sur vos propres logos.</li>
+    <li>Broder trois dessins réels avec les fichiers de l'application et corriger ce qui doit l'être.</li>
+    <li>Livrer la version définitive, avec les mises à jour automatiques.</li>
+  </ol>
+</section>
+
+<section id="attentes">
+  <h2><span class="n">8</span>Ce dont j'ai besoin de votre part</h2>
+  <h3>Vos fils à broder</h3>
+  <ul>
+    <li>La marque et la gamme de vos fils (par exemple Madeira Classic 40, Isacord 40). Si vous en utilisez plusieurs, toutes.</li>
+    <li>Le nuancier numérique de cette gamme : un fichier qui donne pour chaque référence son code et sa couleur. Votre fournisseur l'a en général.</li>
+    <li>Si vous travaillez avec une sélection réduite, la liste des références en stock : l'application les proposera en priorité.</li>
+  </ul>
+  <h3>Des exemples réels</h3>
+  <p>C'est l'élément le plus important. Pour 5 à 10 logos déjà brodés : une photo prise comme à l'atelier, le fichier Wilcom (.EMB) et le fichier envoyé à la machine, le tissu et la taille. Des cas variés aident : texte fin, tissu foncé, photo de biais. Ces fichiers ne servent qu'aux essais.</p>
+  <h3>Vos machines et votre ordinateur</h3>
+  <ul>
+    <li>La marque et le modèle de vos brodeuses, et le format de fichier que vous leur envoyez.</li>
+    <li>La version de Windows et le modèle exact de la carte graphique NVIDIA RTX.</li>
+    <li>Le moment venu, un échantillon brodé avec un fichier de l'application, et sa photo.</li>
+  </ul>
+</section>
+
+<footer>Vector Broidery Pro · Dossier de développement pour Clément Design · 7 décembre 2026</footer>
+</div>
+</body>
+</html>
