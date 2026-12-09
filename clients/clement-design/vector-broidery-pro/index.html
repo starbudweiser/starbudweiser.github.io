@@ -59,7 +59,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
   <div class="logo"><b>v</b>ECTOR BROIDERY <b>PRO</b></div>
   <h1>Dossier de développement</h1>
   <p class="lead">De la photo ou du logo envoyé par le client au fichier prêt à broder, sur Mac et sur PC, sans que les visuels quittent l'atelier.</p>
-  <div class="meta"><span>Client : <b>Clément Design</b></span><span>Version : <b>2.1</b></span><span>Mis à jour le <b>7 décembre 2026</b></span><span>Rédigé par <b>Stéphan</b></span></div>
+  <div class="meta"><span>Client : <b>Clément Design</b></span><span>Version : <b>2.2.11</b></span><span>Mis à jour le <b>9 décembre 2026</b></span><span>Rédigé par <b>Stéphan</b></span></div>
   <p style="margin-top:16px"><a class="dl" href="Vector_Broidery_Pro_dossier_developpement.pdf" download>Télécharger le dossier en PDF</a></p>
 </header>
 
@@ -167,11 +167,11 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
     <tr><td>Plateformes</td><td>Mac (Apple Silicon) et Windows, à partir du même code, écrit en Rust avec Tauri 2.</td></tr>
     <tr><td>Matériel</td><td>Au lancement, l'application détecte l'ordinateur et mesure la solution la plus rapide : Neural Engine sur Mac, carte graphique NVIDIA RTX par CUDA ou DirectML sur PC, processeur sinon. Un diagnostic exportable indique ce qui a été choisi.</td></tr>
     <tr><td>Isolation du logo</td><td>Modèle de segmentation SAM 2.1, téléchargé une seule fois (148 Mo) et exécuté sur l'ordinateur. Si le modèle est absent, une segmentation locale prend le relais.</td></tr>
-    <tr><td>Vectorisation</td><td>Contours lissés à 0,15 mm, droites et cercles redressés, petits îlots retirés. Le tracé est comparé à l'original et l'écart est affiché.</td></tr>
+    <tr><td>Vectorisation</td><td>Contours lissés à 0,15 mm, droites et cercles redressés, petits îlots retirés. Le tracé est comparé à l'original et l'écart est affiché. Depuis la version 2.2.7, les illustrations numériques sont lissées à 0,05 mm pour garder leurs détails.</td></tr>
     <tr><td>Points</td><td>Moteur écrit pour ce projet : satin, tatami orienté et point droit selon la largeur des formes, sous-couches, compensation de tirage selon le tissu, ordre de couture par couleur, liaisons cachées sous les zones brodées ensuite, coupes au-delà de 3 mm de tissu nu.</td></tr>
     <tr><td>Fichiers machine</td><td>DST, PES, JEF et EXP. Chaque fichier écrit est relu par un outil indépendant (pyembroidery) pour vérifier qu'il s'ouvre et qu'il a la bonne taille.</td></tr>
     <tr><td>Confidentialité</td><td>Les visuels des clients restent sur l'ordinateur et sur le dossier partagé de l'atelier. Rien n'est envoyé en ligne, sauf si l'option de réparation par IA est activée volontairement.</td></tr>
-    <tr><td>Confort</td><td>Interface en français, anglais, espagnol et italien. Thème clair ou sombre, police très lisible, taille du texte et de l'interface réglables. Mises à jour automatiques prévues pour la livraison.</td></tr>
+    <tr><td>Confort</td><td>Interface en français, anglais, espagnol et italien. Thème clair ou sombre, police très lisible, taille du texte et de l'interface réglables. Mises à jour automatiques sur Mac et sur Windows, modes d'emploi dans l'application.</td></tr>
   </table>
 </section>
 
@@ -205,7 +205,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
     <tr><td>Densité</td><td>rangées à 0,40 mm, points de 3,5 mm</td><td><span class="pill ok">passe</span></td></tr>
     <tr><td>Calcul complet</td><td>7,8 s</td><td><span class="pill ok">passe</span></td></tr>
   </table>
-  <div class="note"><b>Ce qui ne passe pas encore.</b> L'écart de couleur des fils dépasse le seuil (ΔE de 16 à 29) parce que le nuancier chargé est incomplet ; il faut le nuancier numérique de vos fils. Les mesures portent pour l'instant sur des logos d'essai : il manque vos cas réels et l'essai brodé sur vos machines.</div>
+  <div class="note"><b>Ce qui ne passe pas encore.</b> L'écart de couleur des fils dépasse le seuil (ΔE de 16 à 29) parce que le nuancier chargé est incomplet ; il faut le nuancier numérique de vos fils. Les mesures portent pour l'instant sur des logos d'essai : il manque vos cas réels et l'essai brodé sur vos machines. Depuis le 8 décembre, la carte officielle Madeira Classic (422 fils) est chargée. Sur le sakura, l'écart de couleur est descendu entre 2 et 7, et certains fils dépassent encore le seuil de 3.</div>
 </section>
 
 <section id="avancement">
@@ -222,17 +222,38 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
     <tr><td>Bouton « Retours » : vos remarques et mes réponses dans l'application</td><td><span class="pill ok">fait</span></td></tr>
     <tr><td>Version Windows testée sur Windows 11 : installation, autotest, modes Commercial et Expert, export, retours</td><td><span class="pill ok">fait</span></td></tr>
     <tr><td>Version d'essai envoyée à Zohra (7 décembre 2026)</td><td><span class="pill ok">fait</span></td></tr>
+    <tr><td>Mises à jour automatiques sur Mac et sur Windows</td><td><span class="pill ok">fait</span></td></tr>
+    <tr><td>Modes d'emploi Commercial et Expert dans l'application</td><td><span class="pill ok">fait</span></td></tr>
+    <tr><td>Nuancier Madeira Classic officiel (422 fils)</td><td><span class="pill ok">fait</span></td></tr>
+    <tr><td>Renvoi d'une demande au commercial, indice de qualité du fichier</td><td><span class="pill ok">fait</span></td></tr>
+    <tr><td>Lecture du texte et recherche de la police (lignes droites)</td><td><span class="pill ok">fait</span></td></tr>
+    <tr><td>Petits détails des illustrations (étamines) et fidélité des textes</td><td><span class="pill blue">en cours</span></td></tr>
     <tr><td>Essai sur votre PC : rapport de diagnostic, carte graphique NVIDIA</td><td><span class="pill warn">en attente de vos essais</span></td></tr>
     <tr><td>Nuancier de vos fils, mesures sur 5 à 10 de vos logos</td><td><span class="pill warn">en attente de vos éléments</span></td></tr>
     <tr><td>Échantillons brodés sur vos machines (3 dessins), puis livraison</td><td><span class="pill warn">à faire</span></td></tr>
   </table>
   <h3>Prochaines étapes, dans l'ordre</h3>
   <ol>
-    <li>Installer la version reçue le 7 décembre sur votre PC, lancer l'autotest (Réglages, onglet Diagnostic) et m'envoyer le diagnostic. Vos remarques passent par le bouton « Retours ».</li>
+    <li>Essayer le fichier DST du sakura en broderie réelle sur vos machines.</li>
+    <li>Travailler la qualité du piquage d'après le résultat de cet essai.</li>
+    <li>Lancer l'autotest sur votre PC (Réglages, onglet Diagnostic) et m'envoyer le diagnostic. Vos remarques passent par le bouton « Retours ».</li>
     <li>Charger votre nuancier et mesurer l'application sur vos propres logos.</li>
     <li>Broder trois dessins réels avec les fichiers de l'application et corriger ce qui doit l'être.</li>
     <li>Livrer la version définitive, avec les mises à jour automatiques.</li>
   </ol>
+  <h3>Journal de bord</h3>
+  <table>
+    <tr><th style="width:17%">Date</th><th style="width:17%">Version</th><th>Ce qui a été fait</th></tr>
+    <tr><td>9&nbsp;décembre</td><td>En cours</td><td>Travail sur les petits détails des illustrations, comme les étamines, et sur les textes. Pour un SVG importé sans photo, les vues « Côte à côte » et « Superposé » sont corrigées. Ces changements ne sont pas encore dans une version livrée.</td></tr>
+    <tr><td>9&nbsp;décembre</td><td>2.2.11</td><td>Application plus rapide : sur Mac, la préparation d'une très grande photo (27 millions de pixels) passe de 6,8 à 0,4 seconde. Elle utilise moins de mémoire et sa sécurité est renforcée. Un fichier SVG est de nouveau tracé dès son ouverture. Les modes d'emploi sont à jour.</td></tr>
+    <tr><td>8&nbsp;décembre</td><td>2.2.9 et 2.2.10</td><td>L'application lit le texte d'un logo, propose des polices proches et redessine les lettres (lignes droites seulement pour l'instant). Le bouton « Réinitialiser » remet tous les réglages à zéro.</td></tr>
+    <tr><td>8&nbsp;décembre</td><td>2.2.7 et 2.2.8</td><td>Nuancier Madeira Classic officiel avec les vrais numéros de fils. Illustrations plus fidèles. En mode Expert, zoom sous le pointeur et damier pour contrôler un détourage. Numéro de version et bouton de mise à jour visibles. Fenêtre mieux ajustée sous Windows.</td></tr>
+    <tr><td>8&nbsp;décembre</td><td>2.2.5 et 2.2.6</td><td>Contour à main levée, annuler et rétablir, redressement de la photo en mode Commercial. Un cadre tracé trop large est resserré sur le logo. Gestion des polices de l'atelier. Modes d'emploi accessibles depuis l'application.</td></tr>
+    <tr><td>8&nbsp;décembre</td><td>2.2.3 et 2.2.4</td><td>Zohra peut renvoyer une demande au commercial avec le motif. La version 2.2.4 est installée sur son PC, et les suivantes lui sont proposées automatiquement.</td></tr>
+    <tr><td>7&nbsp;décembre</td><td>2.2.0 à 2.2.2</td><td>Mises à jour automatiques. Le cadre autour du logo est corrigé sous Windows. En mode Commercial, zoom à la molette et indice de qualité du fichier reçu.</td></tr>
+    <tr><td>7&nbsp;décembre</td><td>2.1</td><td>Illustrations à fond transparent, modes Commercial et Expert, bouton « Retours ». Version Windows testée puis envoyée à Zohra.</td></tr>
+    <tr><td>6&nbsp;décembre</td><td>2.1</td><td>Décisions de départ et première version : préparation de l'image, tracé, points de broderie, essayage sur le vêtement et fichiers machine.</td></tr>
+  </table>
 </section>
 
 <section id="attentes">
@@ -253,7 +274,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
   </ul>
 </section>
 
-<footer>Vector Broidery Pro · Dossier de développement pour Clément Design · 7 décembre 2026</footer>
+<footer>Vector Broidery Pro · Dossier de développement pour Clément Design · 9 décembre 2026</footer>
 </div>
 </body>
 </html>
